@@ -1,0 +1,57 @@
+name: Build Thapster 2.1 iOS IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    steps:
+      - name: Checkout Xcode Project
+        uses: actions/checkout@v4
+
+      - name: Reassemble UnityRuntime.framework binary
+        run: |
+          cd Frameworks/UnityRuntime.framework
+          cat UnityRuntime.gz.part* | gunzip > UnityRuntime
+          chmod +x UnityRuntime
+          rm -f UnityRuntime.gz.part*
+          ls -lh UnityRuntime
+
+      - name: Check Xcode Version
+        run: xcodebuild -version
+
+      - name: Build Unsigned ARM64 .app
+        run: |
+          chmod +x process_symbols.sh process_symbols_il2cpp.sh 2>/dev/null || true
+          xcodebuild \
+            -project Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            ENABLE_BITCODE=NO \
+            build
+
+      - name: Package Unsigned .ipa
+        run: |
+          mkdir -p Payload
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -name "*.app" -maxdepth 2 | head -n 1)
+          echo "Found app: $APP_PATH"
+          cp -R "$APP_PATH" Payload/
+          zip -qry Thapster_2.1_iOS_Unsigned.ipa Payload
+          ls -lh Thapster_2.1_iOS_Unsigned.ipa
+
+      - name: Upload Thapster_2.1_iOS_Unsigned.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thapster_2.1_iOS_Unsigned
+          path: Thapster_2.1_iOS_Unsigned.ipa
+          retention-days: 30
