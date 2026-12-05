@@ -1,0 +1,5 @@
+Frameworks/UnityRuntime.framework/UnityRuntime
+build/
+DerivedData/
+*.ipa
+.DS_Store

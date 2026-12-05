@@ -1,0 +1,51 @@
+﻿#include "pch-c.h"
+
+
+#include "codegen/il2cpp-codegen-metadata.h"
+
+
+
+
+
+extern void EmbeddedAttribute__ctor_m12AF6D40113BB5E8D50D5ED1BA1FA18A1A7C2AD1 (void);
+extern void RefSafetyRulesAttribute__ctor_m01B901B2E56165E7C59756AFC95989DC9C87768D (void);
+extern void AssetBundle__ctor_m12989CA081324BB49ED893BDA5E3B4E758D61410 (void);
+extern void AssetBundle_LoadFromMemory_Internal_m05D4AAA1B9AF41422A57A602AED64172D29C4305 (void);
+extern void AssetBundle_LoadFromMemory_mBA6847E4133DBBE3CCBCFFF31A40FA943DB95BBA (void);
+extern void AssetBundle_LoadAllAssets_m00E63EFF07B8E986754B7AFB3B8566B2B99C2241 (void);
+extern void AssetBundle_LoadAllAssets_m0A8F41292C96F658A89B0E8D0ADB2E8395DD7F62 (void);
+extern void AssetBundle_Unload_m0A189871E61A0D6735A2B41B3360A1F0677B636B (void);
+extern void AssetBundle_LoadAssetWithSubAssets_Internal_m14AE2B2D7696182CBDF12087E8D3FEA867290DA8 (void);
+extern void AssetBundle_LoadFromMemory_Internal_Injected_m0B3616782CF5E9369688554420559EF77ABD8B1C (void);
+extern void AssetBundle_Unload_Injected_m214D08772AB2E1E1136D1E6E96B843254BB756F0 (void);
+extern void AssetBundle_LoadAssetWithSubAssets_Internal_Injected_mFAA7ABADDE741F5C6C57F33F50AF01CB79F2295F (void);
+static Il2CppMethodPointer s_methodPointers[12] = 
+{
+	EmbeddedAttribute__ctor_m12AF6D40113BB5E8D50D5ED1BA1FA18A1A7C2AD1,
+	RefSafetyRulesAttribute__ctor_m01B901B2E56165E7C59756AFC95989DC9C87768D,
+	AssetBundle__ctor_m12989CA081324BB49ED893BDA5E3B4E758D61410,
+	AssetBundle_LoadFromMemory_Internal_m05D4AAA1B9AF41422A57A602AED64172D29C4305,
+	AssetBundle_LoadFromMemory_mBA6847E4133DBBE3CCBCFFF31A40FA943DB95BBA,
+	AssetBundle_LoadAllAssets_m00E63EFF07B8E986754B7AFB3B8566B2B99C2241,
+	AssetBundle_LoadAllAssets_m0A8F41292C96F658A89B0E8D0ADB2E8395DD7F62,
+	AssetBundle_Unload_m0A189871E61A0D6735A2B41B3360A1F0677B636B,
+	AssetBundle_LoadAssetWithSubAssets_Internal_m14AE2B2D7696182CBDF12087E8D3FEA867290DA8,
+	AssetBundle_LoadFromMemory_Internal_Injected_m0B3616782CF5E9369688554420559EF77ABD8B1C,
+	AssetBundle_Unload_Injected_m214D08772AB2E1E1136D1E6E96B843254BB756F0,
+	AssetBundle_LoadAssetWithSubAssets_Internal_Injected_mFAA7ABADDE741F5C6C57F33F50AF01CB79F2295F,
+};
+IL2CPP_EXTERN_C const Il2CppCodeGenModule g_UnityEngine_AssetBundleModule_CodeGenModule;
+const Il2CppCodeGenModule g_UnityEngine_AssetBundleModule_CodeGenModule = 
+{
+	"UnityEngine.AssetBundleModule.dll",
+	12,
+	s_methodPointers,
+	0,
+	NULL,
+	0,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+};
