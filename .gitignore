@@ -1,5 +1,6 @@
 Frameworks/UnityRuntime.framework/UnityRuntime
-build/
-DerivedData/
+/build/
+/DerivedData/
+Il2CppOutputProject/IL2CPP/build/deploy_x86_64/
 *.ipa
 .DS_Store
